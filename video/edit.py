@@ -18,15 +18,15 @@ GLOW = (f"split=3[o][m1][m2];[m1]{LAMP},gblur=sigma=7,colorlevels=rimax=0.15:gim
                                       # caption at the top so the sign text stays readable
 EDL = [
     ("brain", "hook", 0.0, 4.5, "I built a brain in Minecraft.", "Shaped from real human brain scans"),
-    ("link", "l_approach", 0.0, 3.5, "And it actually does something.", ""),
+    ("link", "l_approach", 0.0, 3.5, "And it actually works.", ""),
     ("link", "l_write", 0.3, 4.0, "Ask it a question.", ""),
-    ("link", "l_press", 0.0, 2.5, "Watch what happens.", ""),
-    ("link", "l_proc", 0.0, 3.0, "Your words become signals.", ""),
-    ("link", "l_flyover", 1.0, 5.5, "Some of the math runs on actual redstone.", "One physical redstone neuron, built into the brain"),
-    ("link", "l_lapse", 0.5, 3.5, "No commands doing the calculations.", "Physical redstone arithmetic · 21× speed"),
-    ("link", "l_decide", 0.5, 8.8, "Eight regions compete for the strongest signal.", "The weaker signals are eliminated"),
-    ("link", "l_axon", 0.0, 5.0, "The winner sends a signal through the brain.", "Judgment → Prefrontal cortex"),
-    ("link", "l_lands", 2.0, 6.0, "And the corresponding region lights up.", ""),
+    ("link", "l_press", 0.0, 2.5, "Then press RUN.", ""),
+    ("link", "l_proc", 0.0, 3.0, "Your words are converted into signals.", ""),
+    ("link", "l_flyover", 1.0, 5.5, "I also built a neuron that computes entirely in redstone.", "Built into this brain, it computes the judgment signal"),
+    ("link", "l_lapse", 0.5, 3.5, "Its weights determine how it responds.", "Real redstone arithmetic · footage accelerated"),
+    ("link", "l_decide", 0.5, 8.8, "The brain uses its signals to decide which region should respond.", "Eight regions compete; the strongest wins"),
+    ("link", "l_axon", 0.0, 5.0, "That signal then travels through a physical redstone axon...", "Judgment → Prefrontal cortex"),
+    ("link", "l_lands", 2.0, 6.0, "...and activates the corresponding part of the brain.", ""),
     ("link", "l_hero", 0.5, 5.0, "Redstone Cortex.", "A brain-inspired computer built in Minecraft"),
 ]
 
@@ -39,7 +39,13 @@ def caption(path, big, small, top=False):
             d.line([(0, y), (W, y)], fill=(0, 0, 0, int(190 * (420 - i) / 420)))
     fb, fs = ImageFont.truetype(FONT, 96, index=1), ImageFont.truetype("/System/Library/Fonts/SFNS.ttf", 48)
     yb, ys = (200, 290) if top else (H - 200, H - 110)
-    if big: d.text((W // 2, yb), big, font=fb, fill="white", anchor="ms", stroke_width=4, stroke_fill=(0, 0, 0))
+    if big:
+        lines = [big]
+        if fb.getlength(big) > W - 240:                   # too wide: split at the space nearest the middle
+            w = big.split(" "); k = min(range(1, len(w)), key=lambda i: abs(fb.getlength(" ".join(w[:i])) - fb.getlength(" ".join(w[i:]))))
+            lines = [" ".join(w[:k]), " ".join(w[k:])]
+        for i, ln in enumerate(lines):
+            d.text((W // 2, yb - 110 * (len(lines) - 1 - i)), ln, font=fb, fill="white", anchor="ms", stroke_width=4, stroke_fill=(0, 0, 0))
     if small: d.text((W // 2, ys), small, font=fs, fill=(235, 235, 235), anchor="ms", stroke_width=3, stroke_fill=(0, 0, 0))
     im.save(path)
 
