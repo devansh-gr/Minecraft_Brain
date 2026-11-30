@@ -17,17 +17,17 @@ GLOW = (f"split=3[o][m1][m2];[m1]{LAMP},gblur=sigma=7,colorlevels=rimax=0.15:gim
         f"[m2]{LAMP},gblur=sigma=50,colorlevels=rimax=0.04:gimax=0.04:bimax=0.04[gh];[gc][gh]blend=all_mode=screen[gg];[o][gg]blend=all_mode=screen,format=yuv420p,")
                                       # caption at the top so the sign text stays readable
 EDL = [
-    ("brain", "hook", 0.0, 4.5, "I built a brain in Minecraft", "Shaped from a real human brain scan"),
-    ("link", "l_approach", 0.0, 3.5, "Ask it any question...", ""),
-    ("link", "l_write", 0.3, 4.0, "ANY question", ""),
-    ("link", "l_press", 0.0, 2.5, "Press RUN", ""),
-    ("link", "l_proc", 0.0, 3.0, "A neural network reads your question", ""),
-    ("link", "l_flyover", 1.0, 5.5, "and decides which part of the brain it triggers", ""),
-    ("link", "l_lapse", 0.5, 3.5, "Thinking...", ""),
-    ("link", "l_decide", 0.5, 8.8, "Redstone comparators measure each region's signal", "The strongest signal wins"),
-    ("link", "l_axon", 0.0, 5.0, "The winning signal goes to the brain...", "In this case: Judgment"),
-    ("link", "l_lands", 2.0, 6.0, "...and activates the appropriate part of the brain", ""),
-    ("link", "l_hero", 0.5, 5.0, "REDSTONE CORTEX", "Built in vanilla Minecraft"),
+    ("brain", "hook", 0.0, 4.5, "I built a brain in Minecraft.", "Shaped from real human brain scans"),
+    ("link", "l_approach", 0.0, 3.5, "And it actually does something.", ""),
+    ("link", "l_write", 0.3, 4.0, "Ask it a question.", ""),
+    ("link", "l_press", 0.0, 2.5, "Watch what happens.", ""),
+    ("link", "l_proc", 0.0, 3.0, "Your words become signals.", ""),
+    ("link", "l_flyover", 1.0, 5.5, "Some of the math runs on actual redstone.", "One physical redstone neuron, built into the brain"),
+    ("link", "l_lapse", 0.5, 3.5, "No commands doing the calculations.", "Physical redstone arithmetic · 21× speed"),
+    ("link", "l_decide", 0.5, 8.8, "Eight regions compete for the strongest signal.", "The weaker signals are eliminated"),
+    ("link", "l_axon", 0.0, 5.0, "The winner sends a signal through the brain.", "Judgment → Prefrontal cortex"),
+    ("link", "l_lands", 2.0, 6.0, "And the corresponding region lights up.", ""),
+    ("link", "l_hero", 0.5, 5.0, "Redstone Cortex.", "A brain-inspired computer built in Minecraft"),
 ]
 
 
@@ -37,7 +37,7 @@ def caption(path, big, small, top=False):
         for i in range(420):
             y = i if top else H - 1 - i
             d.line([(0, y), (W, y)], fill=(0, 0, 0, int(190 * (420 - i) / 420)))
-    fb, fs = ImageFont.truetype(FONT, 96, index=1), ImageFont.truetype(FONT, 48, index=0)
+    fb, fs = ImageFont.truetype(FONT, 96, index=1), ImageFont.truetype("/System/Library/Fonts/SFNS.ttf", 48)
     yb, ys = (200, 290) if top else (H - 200, H - 110)
     if big: d.text((W // 2, yb), big, font=fb, fill="white", anchor="ms", stroke_width=4, stroke_fill=(0, 0, 0))
     if small: d.text((W // 2, ys), small, font=fs, fill=(235, 235, 235), anchor="ms", stroke_width=3, stroke_fill=(0, 0, 0))
