@@ -8,6 +8,7 @@ W, H, FPS = 2560, 1440, 60
 FONT = "/System/Library/Fonts/HelveticaNeue.ttc"
 # (reel, shot, start offset s, length s, caption, small label); CAP_AT: caption start (s into clip) where it must wait
 # for the physical lamps (measured in the render: lamps change 2.9 s / 2.4 s into out4 / out8)
+CAP_OUT = {"l_lands": 3.0}                    # caption end (s into clip): the lit region is then shown with no text
 CAP_AT = {}                               # caption start (s into clip) for shots whose caption must wait
 TOP = {"l_write"}
 # Bloom on lit redstone lamps only (pixels with R > 150, G > 110, R - B > 90): a tight glow plus a wide halo, screen-blended
@@ -17,17 +18,17 @@ GLOW = (f"split=3[o][m1][m2];[m1]{LAMP},gblur=sigma=7,colorlevels=rimax=0.15:gim
         f"[m2]{LAMP},gblur=sigma=50,colorlevels=rimax=0.04:gimax=0.04:bimax=0.04[gh];[gc][gh]blend=all_mode=screen[gg];[o][gg]blend=all_mode=screen,format=yuv420p,")
                                       # caption at the top so the sign text stays readable
 EDL = [
-    ("brain", "hook", 0.0, 4.5, "I built a brain in Minecraft.", "Shaped from real human brain scans"),
-    ("link", "l_approach", 0.0, 3.5, "And it actually works.", ""),
-    ("link", "l_write", 0.3, 4.0, "Ask it a question.", ""),
+    ("brain", "hook", 0.0, 4.5, "I built a brain in Minecraft.", "Shaped from real human brain imaging data"),
+    ("link", "l_approach", 0.0, 3.5, "And it responds to what you ask.", ""),
+    ("link", "l_write", 0.3, 4.0, "Give it a question.", ""),
     ("link", "l_press", 0.0, 2.5, "Then press RUN.", ""),
     ("link", "l_proc", 0.0, 3.0, "Your words are converted into signals.", ""),
-    ("link", "l_flyover", 1.0, 5.5, "I also built a neuron that computes entirely in redstone.", "Built into this brain, it computes the judgment signal"),
-    ("link", "l_lapse", 0.5, 3.5, "Its weights determine how it responds.", "Real redstone arithmetic · footage accelerated"),
-    ("link", "l_decide", 0.5, 8.8, "The brain uses its signals to decide which region should respond.", "Eight regions compete; the strongest wins"),
-    ("link", "l_axon", 0.0, 5.0, "That signal then travels through a physical redstone axon...", "Judgment → Prefrontal cortex"),
-    ("link", "l_lands", 2.0, 6.0, "...and activates the corresponding part of the brain.", ""),
-    ("link", "l_hero", 0.5, 5.0, "Redstone Cortex.", "A brain-inspired computer built in Minecraft"),
+    ("link", "l_flyover", 1.0, 5.5, "Those signals pass through a neural network, where a physical neuron calculates the judgment signal.", "49,164 blocks · physical redstone computation"),
+    ("link", "l_lapse", 0.5, 3.5, "Its output feeds back into the network.", "Real redstone arithmetic · footage accelerated 21×"),
+    ("link", "l_decide", 0.5, 8.8, "The network compares the signals from all eight brain regions. The strongest wins.", "Memory 3 · Judgment 7 · Vision 3"),
+    ("link", "l_axon", 0.0, 5.0, "The winning signal travels along a physical redstone axon...", "Judgment → Prefrontal cortex"),
+    ("link", "l_lands", 2.0, 6.0, "...and activates the prefrontal cortex.", ""),
+    ("link", "l_hero", 0.5, 5.0, "Redstone Cortex.", "A brain-inspired computer built in vanilla Minecraft"),
 ]
 
 
@@ -40,10 +41,15 @@ def caption(path, big, small, top=False):
     fb, fs = ImageFont.truetype(FONT, 96, index=1), ImageFont.truetype("/System/Library/Fonts/SFNS.ttf", 48)
     yb, ys = (200, 290) if top else (H - 200, H - 110)
     if big:
-        lines = [big]
-        if fb.getlength(big) > W - 240:                   # too wide: split at the space nearest the middle
-            w = big.split(" "); k = min(range(1, len(w)), key=lambda i: abs(fb.getlength(" ".join(w[:i])) - fb.getlength(" ".join(w[i:]))))
-            lines = [" ".join(w[:k]), " ".join(w[k:])]
+        def fill(lim):                                    # greedy word wrap at a pixel width limit
+            out, cur = [], ""
+            for x in big.split(" "):
+                if cur and fb.getlength(f"{cur} {x}") > lim: out.append(cur); cur = x
+                else: cur = f"{cur} {x}".strip()
+            return out + [cur]
+        lim = W - 240; lines = fill(lim)                  # fewest lines, then the narrowest width that keeps that count
+        while lim > 200 and len(fill(lim - 20)) == len(lines): lim -= 20
+        lines = fill(lim)
         for i, ln in enumerate(lines):
             d.text((W // 2, yb - 110 * (len(lines) - 1 - i)), ln, font=fb, fill="white", anchor="ms", stroke_width=4, stroke_fill=(0, 0, 0))
     if small: d.text((W // 2, ys), small, font=fs, fill=(235, 235, 235), anchor="ms", stroke_width=3, stroke_fill=(0, 0, 0))
@@ -60,7 +66,7 @@ def main(brain_mp4, link_mp4, out):
         png = f"{tmp}/c{i}.png"; caption(png, big, small, n in TOP); p = f"{tmp}/p{i}.mp4"
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{t:.3f}", "-t", f"{ln}", "-i", src[r], "-loop", "1", "-t", f"{ln}", "-i", png,
                         "-filter_complex", f"[0:v]scale={W}:{H},fps={FPS},{GLOW if n in BLOOM else ''}setsar=1[v];[1:v]format=rgba,fade=in:st={CAP_AT.get(n, 0.3)}:d=0.4:alpha=1,"
-                        f"fade=out:st={ln - 0.5}:d=0.4:alpha=1[c];[v][c]overlay=0:0,format=yuv420p",
+                        f"fade=out:st={CAP_OUT.get(n, ln - 0.5)}:d=0.4:alpha=1[c];[v][c]overlay=0:0,format=yuv420p",
                         "-an", "-c:v", "libx264", "-preset", "slow", "-crf", "16", p], check=True)
         parts.append(p)
     total = sum(e[3] for e in EDL)
