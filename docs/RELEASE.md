@@ -4,7 +4,7 @@ Demonstrated version: commit `87bf3de` (redstone neuron linked into the brain as
 
 ## Files
 
-- Video: `release/redstone_cortex.mp4` (local, not in git: GitHub caps files at 100 MB). 51.3 s, 2560 x 1440, 60 FPS, H.264 + AAC, 201 MB, sha256 `6fe892a162073708...`. Fits X (under 512 MB and 140 s). The earlier math cut is kept as `release/redstone_cortex_math.mp4`.
+- Video: `release/redstone_cortex.mp4`, published as the GitHub release `launch-video` (not in git: GitHub caps files at 100 MB). 51.3 s, 2560 x 1440, 60 FPS, H.264 + AAC, 201 MB, sha256 `6fe892a162073708...`. Fits X (under 512 MB and 140 s). The earlier math cut is kept as `release/redstone_cortex_math.mp4`.
 - Cover: `docs/img/launch/cover.jpg`. Screenshots: `docs/img/launch/` (from the math cut).
 - Camera paths: `video/shots.py`. Edit: `video/edit.py`. Replays: `clienttest/replay_recordings/neuron_link_fight3.mcpr` and `brain_takes.mcpr` (local).
 - No visual effects: the footage is plain ReplayMod renders; only captions are added.
