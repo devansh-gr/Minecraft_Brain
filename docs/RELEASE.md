@@ -4,7 +4,7 @@ Demonstrated version: commit `87bf3de` (redstone neuron linked into the brain as
 
 ## Files
 
-- Video: `release/redstone_cortex.mp4` (local, not in git: GitHub caps files at 100 MB). 51.3 s, 2560 x 1440, 60 FPS, H.264 + AAC, 201 MB, sha256 `6f31a7a9abe60e06...`. Fits X (under 512 MB and 140 s). The earlier math cut is kept as `release/redstone_cortex_math.mp4`.
+- Video: `release/redstone_cortex.mp4` (local, not in git: GitHub caps files at 100 MB). 51.3 s, 2560 x 1440, 60 FPS, H.264 + AAC, 201 MB, sha256 `6fe892a162073708...`. Fits X (under 512 MB and 140 s). The earlier math cut is kept as `release/redstone_cortex_math.mp4`.
 - Cover: `docs/img/launch/cover.jpg`. Screenshots: `docs/img/launch/` (from the math cut).
 - Camera paths: `video/shots.py`. Edit: `video/edit.py`. Replays: `clienttest/replay_recordings/neuron_link_fight3.mcpr` and `brain_takes.mcpr` (local).
 - No visual effects: the footage is plain ReplayMod renders; only captions are added.
@@ -24,7 +24,7 @@ Demonstrated version: commit `87bf3de` (redstone neuron linked into the brain as
 | 23 to 26.5 s | Its output feeds back into the network. (small: Real redstone arithmetic · footage accelerated 21×) | Same computation | time-lapse, about 21x |
 | 26.5 to 35.3 s | The network compares the signals from all eight brain regions. The strongest wins. (small: Memory 3 · Judgment 7 · Vision 3) | The 8 comparator rails race under floating lamp-count tags: all 0, then Memory 3, Judgment 7, Vision 3; Memory drops to 0, then Vision; Judgment stays at 7 | 1x |
 | 35.3 to 40.3 s | The winning signal travels along a physical redstone axon... (small: Judgment → Prefrontal cortex) | The winner's axon lane lights toward the brain | 1x |
-| 40.3 to 46.3 s | ...and activates the prefrontal cortex. (caption fades at 43.3 s, the lit region stays on screen with no text) | The prefrontal region lights | 1x |
+| 40.3 to 46.3 s | ...and activates the corresponding cortex. (caption fades at 43.3 s, the lit region stays on screen with no text) | The prefrontal region lights | 1x |
 | 46.3 to 51.3 s | Redstone Cortex. (small: A brain-inspired computer built in vanilla Minecraft) | Hero pull-back from the same run, prefrontal still lit | 1x |
 
 All shots from 4.5 s to the end are one continuous run, fight take 3 in [video_link_take.txt](video_link_take.txt) (RUN at 07:52:43, neuron done at 07:55:14 with output 6, winner Prefrontal, outputs o = [6,0,0,0,0,2,2,0]). The player's walking, typing and button press were sent to the game client as keyboard input by `video/film_demo.py`; the recording player then teleported to the neuron and back. The sky was set to noon at the neuron and midnight at the brain, and weather was cleared. Before the take the neuron's output lamps were reset to 0000 by a real rainbow question (Visual). The shot of the output lamps changing to 0110 was cut from the edit: four lamps changing meant nothing to a viewer without context. Fight take 1 (06:13) gave the same result but its race tags were too small to read (scale 0.9); take 2 used scale 2.6. Take 3 was filmed after the prefrontal got denser lamps (dust on every plate row: 25.9% of its surface lights instead of 12.9%; anatomy check 8/8 regions, P99 at most 23.6 ms).

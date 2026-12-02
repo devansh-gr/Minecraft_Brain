@@ -27,7 +27,7 @@ EDL = [
     ("link", "l_lapse", 0.5, 3.5, "Its output feeds back into the network.", "Real redstone arithmetic · footage accelerated 21×"),
     ("link", "l_decide", 0.5, 8.8, "The network compares the signals from all eight brain regions. The strongest wins.", "Memory 3 · Judgment 7 · Vision 3"),
     ("link", "l_axon", 0.0, 5.0, "The winning signal travels along a physical redstone axon...", "Judgment → Prefrontal cortex"),
-    ("link", "l_lands", 2.0, 6.0, "...and activates the prefrontal cortex.", ""),
+    ("link", "l_lands", 2.0, 6.0, "...and activates the corresponding cortex.", ""),
     ("link", "l_hero", 0.5, 5.0, "Redstone Cortex.", "A brain-inspired computer built in vanilla Minecraft"),
 ]
 
