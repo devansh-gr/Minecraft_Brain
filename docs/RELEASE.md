@@ -4,7 +4,7 @@ Demonstrated version: commit `87bf3de` (redstone neuron linked into the brain as
 
 ## Files
 
-- Video: `release/redstone_cortex.mp4`, published as the GitHub release `launch-video` (not in git: GitHub caps files at 100 MB). 51.3 s, 2560 x 1440, 60 FPS, H.264 + AAC, 201 MB, sha256 `6fe892a162073708...`. Fits X (under 512 MB and 140 s). The earlier math cut is kept as `release/redstone_cortex_math.mp4`.
+- Video: `release/redstone_cortex.mp4`, published as the GitHub release `launch-video` (not in git: GitHub caps files at 100 MB). 51.3 s, 2560 x 1440, 60 FPS, H.264 + AAC, 201 MB, sha256 `68128bd5059d71b5...`. Fits X (under 512 MB and 140 s). The earlier math cut is kept as `release/redstone_cortex_math.mp4`.
 - Cover: `docs/img/launch/cover.jpg`. Screenshots: `docs/img/launch/` (from the math cut).
 - Camera paths: `video/shots.py`. Edit: `video/edit.py`. Replays: `clienttest/replay_recordings/neuron_link_fight3.mcpr` and `brain_takes.mcpr` (local).
 - No visual effects: the footage is plain ReplayMod renders; only captions are added.
@@ -20,7 +20,7 @@ Demonstrated version: commit `87bf3de` (redstone neuron linked into the brain as
 | 8 to 12 s | Give it a question. | Close-up of the sign: "who would win in a fight jensen huang or elon musk?" | typing 1x, then held on the finished sign for about 2 s |
 | 12 to 14.5 s | Then press RUN. | RUN pressed, its lamp lights | 0.33x |
 | 14.5 to 17.5 s | Your words are converted into signals. | Input lamps light | 1x |
-| 17.5 to 23 s | Those signals pass through a neural network, where a physical neuron calculates the judgment signal. (small: 49,164 blocks · physical redstone computation) | The redstone neuron (the network's judgment detector) computing; the brain's clock is paused | 2x |
+| 17.5 to 23 s | Those signals pass through a neural network, where a physical neuron calculates the strength of one type of signal. (small: 49,164 blocks · physical redstone computation) | The redstone neuron (the network's judgment detector) computing; the brain's clock is paused | 2x |
 | 23 to 26.5 s | Its output feeds back into the network. (small: Real redstone arithmetic · footage accelerated 21×) | Same computation | time-lapse, about 21x |
 | 26.5 to 35.3 s | The network compares the signals from all eight brain regions. The strongest wins. (small: Memory 3 · Judgment 7 · Vision 3) | The 8 comparator rails race under floating lamp-count tags: all 0, then Memory 3, Judgment 7, Vision 3; Memory drops to 0, then Vision; Judgment stays at 7 | 1x |
 | 35.3 to 40.3 s | The winning signal travels along a physical redstone axon... (small: Judgment → Prefrontal cortex) | The winner's axon lane lights toward the brain | 1x |
