@@ -21,6 +21,12 @@ Run: `sh fetch_pereira.sh && python rois.py && python features.py && python enco
 - A sentence-length baseline gets mean r 0.03, so the signal is not just length. Layer 0 (no context) beat deeper layers.
 - Routing is data-driven, not intuitive: the rainbow, math and music test questions all route to somatosensory, and the fight question to Broca.
 
+## What this shows
+
+- A ridge regression predicts coarse regional fMRI activity from LLM features above chance. That means both carry some shared information about the sentence.
+- It does not show that transformers and brains are built alike. They are wired differently, and 8 regions averaged over thousands of voxels at fMRI resolution could not reveal that anyway.
+- Layer 0 won, and it is the token embedding with no context. So the shared information here is mostly about which words appear, not about computation inside the transformer.
+
 ## Redstone boundary
 
 The LLM and the PCA projection run in Python and are imported as 8 numbers of 4 bits each. Everything after that (8 weighted sums, the region competition, the axons) is meant to run in redstone.
