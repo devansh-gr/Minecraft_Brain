@@ -9,3 +9,6 @@ clienttest/
 server_hw/
 release/
 .rederive/
+fmri/data/
+fmri/out/feat_*.npy
+fmri/__pycache__/

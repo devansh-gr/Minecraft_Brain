@@ -415,3 +415,13 @@ Goal: the forward pass (weighted products, sums, activation, inhibition) compute
 - Captions replaced with the X script (2026-11-30). Small captions now use SF (SFNS.ttf) because Helvetica Neue has no arrow glyph. The script's "Separate physical neuron prototype" was changed to "One physical redstone neuron, built into the brain": the neuron is linked into the brain and computes the prefrontal unit in this run.
 - Captions replaced with the continuous-story X script (2026-11-30). Captions wider than the frame wrap onto two lines. The script's "Separate physical neuron prototype" was again replaced, with "Built into this brain, it computes the judgment signal", because the neuron is linked into the brain and its output decides the prefrontal unit in this run.
 - Captions replaced with the integrated-neuron X script (2026-11-30), taken as written. The l_lands caption now fades out 3 s into the shot so the lit prefrontal region is shown without text. Long captions wrap to the fewest lines at the narrowest even width.
+
+## 18. fMRI-aligned routing (2026-12-05, started)
+- Goal: replace keyword routing with an encoding model fitted to human fMRI. The import (LLM features) may use commands; all computation after that must be redstone.
+- Data: Pereira 2018 experiments 2 and 3, 627 sentences, 5 subjects with both (M02, M04, M07, M15, P01). Per-subject tars from the EvLab Dropbox links (3.4 GB each; only the two `examples_*sentences.mat` files are kept). Whole brain, 116 AAL labels per voxel (`meta.roisAAL`, `meta.roiColumnsAAL`, 1-based columns).
+- Targets: left-hemisphere AAL groups for the 8 regions (`fmri/config.py`), region mean per sentence, z-scored per subject, averaged over subjects. Split-half reliability 0.07 to 0.18 per region: the region-level signal in this dataset is weak.
+- Features: gpt2, mean-pooled hidden state. Sweep over layers 0 to 12 and K = 8, 16, 32 (`fmri/out/sweep.txt`): layer 0 was best (mean r 0.126 at K 8, 0.164 at K 16). Sentence-length baseline: mean r 0.03 (only occipital, 0.20).
+- CV by passage (GroupKFold 5). Winner accuracy (argmax of predictions vs argmax of real responses): float PCA 16 25.4%, chance 13.9% (2000 permutations, 95th percentile 16.1%, p < 0.0005).
+- Integer model for redstone: inputs 4 bit, weights 5/6/8 bit: winner accuracy 17.9% / 20.5% / 21.1% at K 8. Chosen: K 8, 6-bit weights, 8-bit bias, shift 3 (mean r 0.153).
+- Bug found: the first integer version scaled outputs by the target range; ridge predictions span far less, so outputs rounded to a constant. Fixed by scaling each region by its training prediction range.
+- Test questions: fight -> Broca; rainbow, seven times eight, music -> somatosensory. The fMRI model does not reproduce the intuitive keyword routing.
